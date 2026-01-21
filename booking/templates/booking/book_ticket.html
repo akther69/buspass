@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% extends 'booking/base.html' %}
+
+{% block content %}
+<h3>Book Bus Ticket</h3>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label>Source</label>
+        <select name="source" class="form-control" required>
+            <option value="">Select Source</option>
+            <option value="Gudalur">Gudalur</option>
+            <option value="Ooty">Ooty</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Destination</label>
+        <select name="destination" class="form-control" required>
+            <option value="">Select Destination</option>
+            <option value="Bangalore">Bangalore</option>
+            <option value="Coimbatore">Coimbatore</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Date</label>
+        <input type="date" name="date" class="form-control" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Book Ticket</button>
+</form>
+
+<p class="mt-3 text-muted">
+    * Ticket price is calculated automatically based on distance
+</p>
+{% endblock %}
+
+</body>
+</html>
